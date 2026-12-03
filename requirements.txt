@@ -1,0 +1,11 @@
+# COVTL Jupyter notebooks — Python 3.9+ (3.11+ recommended)
+# The full COVTL suite: engine (covtl-synth / vtl_synth) + covtl-console + covtl-sandhi
+covtl>=1.2.3
+
+# Notebook front end
+jupyter>=1.1.1
+ipywidgets>=8.1
+
+# Figures (the engine already pulls numpy, scipy, Pillow, cmudict,
+# vocaltractlab-cython and imageio-ffmpeg as its own dependencies)
+matplotlib>=3.8
