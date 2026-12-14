@@ -9,6 +9,8 @@ jobs:
   tests:
     runs-on: windows-latest
     strategy:
+      # run both matrix jobs to completion even if one fails
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
@@ -23,5 +25,7 @@ jobs:
         run: |
           pytest tests/test_consistency.py -v
       - name: Execute every notebook (nbmake)
+        # directory collection (nbmake collects every .ipynb); a shell glob
+        # such as notebooks/*.ipynb is NOT expanded on Windows runners
         run: |
-          pytest --nbmake notebooks/*.ipynb
+          pytest --nbmake notebooks
