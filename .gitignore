@@ -33,3 +33,6 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Local snapshot (never committed, per project rule) ---
+assets.zip

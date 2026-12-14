@@ -1,0 +1,49 @@
+{
+ "phrases": {
+  "ba": {
+   "sampa": "ba",
+   "duration_s": 0.778
+  },
+  "aba": {
+   "sampa": "aba",
+   "duration_s": 0.958
+  },
+  "abba": {
+   "sampa": "abba",
+   "duration_s": 1.058
+  },
+  "big.bi": {
+   "sampa": "big.bi",
+   "duration_s": 1.257
+  },
+  "bi.gbi": {
+   "sampa": "bi.gbi",
+   "duration_s": 1.157
+  },
+  "ag.bi": {
+   "sampa": "ag.bi",
+   "duration_s": 1.157
+  },
+  "a.gbi": {
+   "sampa": "a.gbi",
+   "duration_s": 1.058
+  }
+ },
+ "formants": {
+  "ba": [
+   726.3,
+   1328.2,
+   2343.9
+  ],
+  "bi": [
+   189.2,
+   2121.0,
+   2360.9
+  ],
+  "bu": [
+   191.6,
+   886.2,
+   2429.9
+  ]
+ }
+}

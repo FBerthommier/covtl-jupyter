@@ -1,137 +1,78 @@
 # ROADMAP — covtl-jupyter
 
-This document plans the evolution of the COVTL Jupyter course after Phase 1.
-Phase 1 (notebooks 00–03) is complete; the phases below are a *forecast*: content,
-API surface expected, and prerequisites. Order and scope may evolve with the
-ecosystem (check [covtl.org](https://covtl.org) and the release notes of
-[covtl-pipeline](https://github.com/FBerthommier/covtl-pipeline)).
+Status after the 2026-12 redesign (Phase B): the course is **13 notebooks**
+(00–09, 11–13; 10 gated), validated on covtl-synth **1.2.4** and **1.2.7**,
+with a consistency test suite and CI.
 
-## Conventions that stay stable across phases
+## Conventions that stay stable
 
-- English US everywhere (texts, file names, identifiers); the SAMPA engine
-  notation (`.` syllable break, space short pause, `|` long pause).
+- English US everywhere; engine SAMPA notation (`.` syllable break, space
+  short pause, `|` long pause).
 - Red = vocalic branch, blue = consonantal branch (engine convention).
-- The engine is **imported, never duplicated**: everything goes through
-  `vtl_synth`, `sandhi`, and the shared `notebooks/notebook_utils.py`.
-- Every notebook follows the pattern: *objective → short theory → code →
-  observation → exercise*, stays runnable relatively independently, and uses
-  `IPython.display.Audio` systematically.
+- The engine is **imported, never duplicated**; shared helpers in
+  `notebooks/notebook_utils.py`.
+- Every notebook: *scientific question → objectives → concept → predict →
+  run → observe → compare with publications → limits → exercises → answer key*.
+- Epistemic tags on every strong claim (see
+  [SCIENTIFIC_CONSISTENCY.md](SCIENTIFIC_CONSISTENCY.md)).
 
----
+## Course map (current)
 
-## Phase 1 — Foundations (DONE, this repository)
-
-| notebook | content |
-|---|---|
-| `00_setup_and_installation.ipynb` | installation, environment check, first synthesis, `PipelineResult` anatomy, troubleshooting |
-| `01_covtl_concepts_and_the_polar_plan.ipynb` | polar targets (ρ, θ), branches and selectors, static projection, gestures & Articulatory Phonology |
-| `02_trajectories_and_coarticulation.ipynb` | the `syltraj` engine, arcs/plateaus/excursions, clusters, resyllabification (*big.bi* → *bi.gbi*), VV arcs and the schwa waypoint |
-| `03_inter_word_sandhi.ipynb` | `covtl-sandhi`: French liaison, English a→an + linking-r, six-language tour, modes (`g2p`/`post`/`pre`), levels, invariants |
-
-## Phase 2 — Prosody, phonation, and the laboratory (planned)
-
-### `04_phonation_and_prosody.ipynb`
-
-- **Phonation modes** through the whole-phrase phonation selector:
-  `Pipeline(tag_overrides={'*': {'voicing': 'breathy' | 'creaky' | 'whisper'}})`;
-  A/B/C/D listening battery (measured RMS deltas vs normal: breathy 0.017,
-  creaky 0.048, whisper 0.026 — engine README), per-vowel overrides and the
-  precedence rule (explicit per-key entry wins over `'*'`).
-- **Glottal layer anatomy**: the 11 glottis columns of the `.tract` file,
-  voicing/VOT events, the pressure–effort coupling.
-- **Expressive prosody** (`Pipeline(expressive=True)`): syntactic breathing
-  groups (per-language function-word dictionaries, 130 ms breath pauses) and
-  the sculpted F0 contour (declination +3 %/−15 %, block re-attacks, pitch
-  accents, nuclear fall). Show that only the glottis f0 column and pause
-  durations change — never the tract.
-- **Exercises**: register perception quiz (normal vs breathy vs creaky vs
-  whisper), build a question/statement pair by editing F0, find a sentence
-  whose breathing groups surprise you and explain the 5-word balance.
-- *Prerequisite:* covtl ≥ 1.2 (phonation + expressive prosody are Python-API
-  features; the CLI stays phonetically neutral by default).
-
-### `05_console_laboratory.ipynb`
-
-- **Bridge to [covtl-console](https://github.com/FBerthommier/covtl-console)**:
-  launch the local web UI (`pip install covtl` already ships it; run
-  `covtl-console`, open <http://127.0.0.1:8421>).
-- Guided tour of the console features that complement the notebooks: the
-  continuous polar display (one anchor pair at a time, red vocalic arc +
-  blue consonantal loops, hollow rings for reduced vowels), the syllable
-  block compiler with clickable (ρ, θ) target cards, the spectrogram with
-  anchor overlay, the red-reject SAMPA guard.
-- **Jupyter vs Console comparison**: same phrase synthesized in both; what
-  each tool shows best (notebooks = code + reproducible figures; console =
-  interactive exploration, WYSIWYG synthesis, keyboard-driven scrubbing).
-- Programmatic access to the console's HTTP bridge (`/api/compile`,
-  `/api/synthesize`, `/api/status`) for students who want to script the lab.
-- *Prerequisite:* the console is installed with `pip install covtl`; no
-  offline mode — the bridge must answer on port 8421.
-
-### `06_articulatory_phonology_exercises.ipynb`
-
-- A graded problem set (with a hidden/last-cell answer key) covering the
-  whole Phase 1 + 2 material: target placement, selector reasoning, cluster
-  timing laws, liaison blocks, phonation identification.
-- Two "clinical" case studies: French h-aspiré (blocked liaison) and German
-  Glottalversatz (anti-liaison), each with data tables from `sandhi/data/`.
-- A mini-project template: "describe one cross-language boundary phenomenon
-  not covered by the package" (theory → hypothesis → SAMPA test → listening).
-- *Prerequisite:* notebooks 00–05.
-
-## Phase 3 — Research extensions (planned)
-
-### λ assimilation (`covtl-lambda`)
-
-- Integration of the planned **λ (lambda) assimilation parameter**: a
-  continuous knob blending consonant place toward the vowel context.
-- Expected API: an extension of the projection/target resolution layer
-  (`vtl_synth.core`, §extension points of ARCHITECTURE.md); notebooks will
-  expose λ sliders over VCV sequences and measure the resulting place shift.
-- Positioning w.r.t. the literature: magnitude of place assimilation across
-  word boundaries vs the categorical sandhi rules of Phase 1.
-- *Blocked on:* public release of the `covtl-lambda` package — the notebooks
-  will land as soon as the parameter is part of an installable engine.
-
-### Research / open-project notebooks
-
-- **EMA alignment replication**: re-run the CTW alignment protocol of
-  Berthommier 2026 (arXiv:2609.31508) on synthetic trajectories (`.polar`
-  files as the model side, provided EMA corpora as the data side).
-- **F2 trajectory study**: extract VCV F2 contours from the synthesized
-  audio and compare with the Öhman S-curve analysis (Interspeech 2025).
-- **Perception experiment templates**: 2AFC listening batteries generated
-  from the pipeline (paired WAVs, randomized presentation, CSV export).
-- Each research notebook ships as a *template* with `TODO` markers, not as
-  a finished analysis — the point is to be completed by students.
-
-### Reproducible environment (Binder)
-
-- `binder/` + `environment.yml` pinning `covtl`, `jupyter`, `ipywidgets`,
-  `matplotlib`; a Badge link on the README once the image builds reliably.
-- Caveat to solve: the engine bundles VocalTractLab binaries via the
-  `vocaltractlab-cython` wheel — Binder images must keep enough headroom and
-  a Linux-compatible wheel; until then, local installation remains the
-  reference path (notebook 00).
-- Optional: `pip install covtl-jupyter` (the notebooks as a package, with a
-  `covtl-jupyter-launch` entry point starting Jupyter on the course folder).
-
-### Internationalization
-
-- The course is **English US from the start** (per repository policy); the
-  remaining i18n work is a French mirror (`README.fr.md`, translated
-  notebooks or a side-by-side guide), driven by demand from French-speaking
-  phonetics programs.
-
----
-
-## Tracking
-
-| phase | status | target |
+| phase | notebooks | status |
 |---|---|---|
-| 1 — foundations | ✅ complete | this commit |
-| 2 — prosody/phonation + console + exercises | planned | after covtl 1.2.x stabilizes on PyPI |
-| 3 — λ, research, Binder, i18n | planned, partially blocked upstream | as `covtl-lambda` ships |
+| Foundations | 00 setup · 01 polar plan · 02 trajectories · 03 sandhi | **done** |
+| Inside the signal | 04 artifacts & formants · 05 syllabification | **done** |
+| Ecosystem & boundaries | 06 COVTL vs VTL · 07 speakers & languages · 08 what COVTL models · 11 console (guarded) | **done** |
+| Research | 09 CTW/F2 templates (data archived, MIT) | **done** |
+| Practice & voice | 12 phonation & prosody · 13 exercises | **done** |
+| Gated | 10 λ assimilation (`covtl-lambda`) | **not developed** — patch-release, not on PyPI; never to be presented as a λ-model lineage |
 
-Feedback and requests (e.g. "prioritize the console notebook") are welcome
-through the issue tracker of this repository.
+## Phase 0 corrections — all applied
+
+The Phase A audit (2026-12-04) found 20 issues; this appendix records each
+finding individually (translated from the French audit report) with its
+resolution. Tags: `[PUBLICATION]`/`[CODE]` per the audit.
+
+| id | finding | resolution |
+|---|---|---|
+| F01 | nb02 presented the VV schwa routing as mandatory physics ("validated") — obsolete since synth 1.2.4, which replaced it with a probe-tuned soft rectification (routing kept only as fallback) | nb02 rewritten at the mechanism level: version table + measured experiment (direct 0.064 → protected 0.198 cm²); engine version printed at bootstrap |
+| F02 | nb03 German sandhi narrative inverted (claimed standard inserts before *Ei*; actually minimal = standard, careful lifts the function-word exemption) | nb03 regenerates the level ladder live from a run (off / minimal = standard / careful measured); narrative aligned with the observed behavior |
+| F03 | nb01 claimed "consonants at ρ ≥ 1.0" — contradicted by the glides /w j ɥ/ and /h/ whose targets sit inside the circle | nb01 rewritten with the three-region table (vowels / glides+h / closures) and a dedicated exercise on /w/, /j/ |
+| F04 | published-vs-implementation distinctions untaught (periphery ρ, consonant crown 1.2 vs 1.45, VLAM-type parameters vs VTL) | nb01 "published model vs shipped engine" table; nb06 honest linear/arc/protected corridor experiment |
+| F05 | ROADMAP described `covtl-lambda` wrongly ("blocked on public release"; mechanism described as assimilation toward the vocalic context — in fact C1→C2 in tautosyllabic clusters); name collision with Feldman's λ untreated | notebook 10 gated and never equated with a motor-control model; nb06 §4 documents the patch, its real mechanism and the naming caveat |
+| F06 | nb01 exercise 2 self-contradictory ("the engine table has no /ø/ — SAMPA `2` is there — check it!") | reformulated: the table has /ø/ (`2`) but no rounded schwa; exercise asks where a rounded schwa would sit |
+| F07 | nb01 glossed low ρ as "shorter tract constriction radius" — physiologically wrong (ρ is the normalized radius of the vowel space) | gloss removed; ρ described as a model coordinate (aperture-like), measured on the plan |
+| F08 | nb01 cited alveolar selectors without `JA` (the planner commands jaw too: d/n/l → ['JA', …]) | corrected; selectors now printed live from `projection.py` including JA |
+| F09 | nb01 listed "the two derived keys g_vel and g_pal" — there are three (`z_front`, ρ 1.00→0.90 before high vowels) | `z_front` included; contextual overrides read live from `projection.get_consonant_target` |
+| F10 | nb01 cited Öhman only via the 1967 numerical paper; the S-curves come from the 1966 spectrographic measurements | both cited: Öhman 1966 (JASA 39, measurements) and 1967 (JASA 41(2), model) |
+| F11 | README missed the JEP-TALN 2024 reference (n°3 of the canonical corpus, cited by `syltraj.py`) | added to the README citation list and to every notebook's reference block |
+| F12 | display-vs-motor distinction untaught (`.polar` figures are a K=30/10 display reconstruction; the motor drives quasi-straight SYL_K=1000 arcs) | nb02 §2 measures and contrasts both; the trap is tagged `[CODE: display vs motor]` throughout |
+| F13 | `CONSTANTS INCONSISTENCY` banner on a fresh PyPI install (covtl 1.2.6) — false alarm | documented as benign for 1.2.4–1.2.6 in nb00; **fixed upstream in 1.2.7** (registry source aligned + CI guard) — nb00 keeps the version note |
+| F14 | Python floor stated 3.9; `vocaltractlab-cython` ships wheels only for 3.10–3.14 | README/requirements corrected to 3.10+; enforced by `test_python_floor` |
+| F15 | no tests, CI, numeric references or Binder | `tests/test_consistency.py` (10 tests) + `tests/data/reference_outputs.json` + `.github/workflows/notebooks.yml`; `environment.yml` for conda/Binder |
+| F16 | `covtl>=1.2.3` allowed engines whose VV behavior differs from the text | pinned `covtl>=1.2.7,<1.3` (raised from `>=1.2.4` after 1.2.7 landed on PyPI) |
+| F17 | nb00 used a cwd-relative `output_dir` — outputs scattered when opened outside `notebooks/` | `notebook_utils.OUT_DIR` (absolute, bootstrap-safe) used everywhere |
+| F18 | runtime durations of the phase-1 notebooks: 33/16/36/71 s (fresh venv, Windows, Python 3.14) — CI-compatible | informational; the redesigned 13-notebook course runs ≈ 10 min end-to-end on one core |
+| F19 | audit machine = Windows only | Linux coverage expected from CI (wheels exist for Linux/macOS); not yet measured `[UNVERIFIED]` |
+| F20 | the engine's ARCHITECTURE.md was stale on the VV topic ("routing mandatory", line 176) | reported upstream; the course cites the CHANGELOG rather than that table |
+
+## Post-audit additions taught by the course
+
+- Engine facts verified by probes (2026-12): block arithmetic (0.28 s per
+  extra VCV syllable), contextual consonant overrides (d/t → (1.20, 270°),
+  cluster /g/ (1.10, −15°)), dot rule bit-identities, es/pt/it sandhi
+  mechanisms, phonation column signatures, speaker layer invariants.
+- Honest negatives kept in the course: linking-r **acoustically silent**;
+  linear ≈ direct arc on the corridor metric (protection, not geometry, opens
+  closing pairs); console cold-start race documented.
+
+## Next phases (forecast)
+
+- **Phase C1 — robustness**: re-validate on each engine release; regenerate
+  `tests/data/reference_outputs.json` when the pin must move (never silently).
+- **Phase C2 — Binder**: `environment.yml` is in place; bind the repo to
+  mybinder once the wheel matrix covers the Binder Python.
+- **Phase C3 — USC-TIMIT**: the sketch of notebook 09 §5 (MRI→speaker files
+  is an open engineering problem).
+- **Phase C4 — optional gated λ notebook** only if `covtl-lambda` ships on
+  PyPI with a stable contract.

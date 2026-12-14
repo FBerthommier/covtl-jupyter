@@ -1,0 +1,27 @@
+name: notebooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the COVTL suite and the test stack
+        run: |
+          pip install -r requirements.txt
+      - name: Consistency tests (engine facts + pinned reference outputs)
+        run: |
+          pytest tests/test_consistency.py -v
+      - name: Execute every notebook (nbmake)
+        run: |
+          pytest --nbmake notebooks/*.ipynb
